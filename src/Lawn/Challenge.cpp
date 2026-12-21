@@ -2009,11 +2009,11 @@ void Challenge::SpawnLevelAward(int theGridX, int theGridY)
 	float aPosX = mBoard->GridToPixelX(theGridX, theGridY) + 40;
 	float aPosY = mBoard->GridToPixelY(theGridX, theGridY) + 40;
 	CoinType aCoinType =
-		mApp->IsFirstTimeAdventureMode() ? COIN_FINAL_SEED_PACKET :
-(mApp->IsAdventureMode() ||
- (mApp->HasBeatenChallenge(mApp->mGameMode) &&
-  mApp->mGameMode != GameMode::GAMEMODE_CHALLENGE_SLOT_MACHINE))
-    ? COIN_AWARD_MONEY_BAG : COIN_TROPHY;
+    mApp->IsFirstTimeAdventureMode() ? COIN_FINAL_SEED_PACKET :
+    (mApp->IsAdventureMode() ||
+     (mApp->HasBeatenChallenge(mApp->mGameMode) &&
+      mApp->mGameMode != GAMEMODE_CHALLENGE_SLOT_MACHINE))
+        ? COIN_AWARD_MONEY_BAG : COIN_TROPHY;
 
 	mBoard->mLevelAwardSpawned = true;
 	mApp->mBoardResult = BOARDRESULT_WON;
