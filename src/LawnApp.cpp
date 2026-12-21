@@ -260,11 +260,13 @@ void LawnApp::KillBoard()
 	KillSeedChooserScreen();
 	if (mBoard)
 	{
-		if (mPlayerInfo && (
-			mBoardResult == BoardResult::BOARDRESULT_WON ||
-			mBoardResult == BoardResult::BOARDRESULT_LOST ||
-			mBoardResult == BoardResult::BOARDRESULT_RESTART ||
-			mBoardResult == BoardResult::BOARDRESULT_CHEAT))
+		
+if (mPlayerInfo && (
+    (mBoardResult == BoardResult::BOARDRESULT_WON &&
+        mGameMode != GameMode::GAMEMODE_CHALLENGE_SLOT_MACHINE) ||
+    mBoardResult == BoardResult::BOARDRESULT_LOST ||
+    mBoardResult == BoardResult::BOARDRESULT_RESTART ||
+    mBoardResult == BoardResult::BOARDRESULT_CHEAT))
 		{
 			std::string aFileName = GetSavedGameName(mGameMode, mPlayerInfo->mId);
 			EraseFile(aFileName);
